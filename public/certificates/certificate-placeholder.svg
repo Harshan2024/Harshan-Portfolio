@@ -1,0 +1,26 @@
+<svg width="1200" height="820" viewBox="0 0 1200 820" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="820" rx="44" fill="#0B0F19"/>
+  <rect x="32" y="32" width="1136" height="756" rx="36" fill="url(#paint0_radial)" stroke="url(#paint1_linear)" stroke-width="2"/>
+  <path d="M144 185H1056" stroke="white" stroke-opacity="0.12" stroke-width="2"/>
+  <path d="M144 635H1056" stroke="white" stroke-opacity="0.12" stroke-width="2"/>
+  <rect x="154" y="134" width="190" height="42" rx="21" fill="#00D9FF" fill-opacity="0.12" stroke="#00D9FF" stroke-opacity="0.35"/>
+  <text x="180" y="162" fill="#00D9FF" font-family="Arial, sans-serif" font-size="22" font-weight="700">CERTIFICATE</text>
+  <text x="144" y="334" fill="white" font-family="Arial, sans-serif" font-size="72" font-weight="800">Certificate Preview</text>
+  <text x="148" y="398" fill="#A1A1AA" font-family="Arial, sans-serif" font-size="30">Official certificate image can be added here.</text>
+  <rect x="144" y="488" width="355" height="74" rx="18" fill="white" fill-opacity="0.06" stroke="white" stroke-opacity="0.12"/>
+  <text x="176" y="535" fill="white" font-family="Arial, sans-serif" font-size="24" font-weight="700">Harshan R</text>
+  <circle cx="965" cy="505" r="116" fill="#7C3AED" fill-opacity="0.18" stroke="#7C3AED" stroke-opacity="0.4" stroke-width="2"/>
+  <circle cx="965" cy="505" r="78" fill="#00D9FF" fill-opacity="0.14" stroke="#00D9FF" stroke-opacity="0.55" stroke-width="2"/>
+  <defs>
+    <radialGradient id="paint0_radial" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(934 161) rotate(137.919) scale(790.275 1163.05)">
+      <stop stop-color="#7C3AED" stop-opacity="0.38"/>
+      <stop offset="0.45" stop-color="#00D9FF" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="white" stop-opacity="0.04"/>
+    </radialGradient>
+    <linearGradient id="paint1_linear" x1="32" y1="32" x2="1168" y2="788" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00D9FF" stop-opacity="0.65"/>
+      <stop offset="0.5" stop-color="white" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#7C3AED" stop-opacity="0.75"/>
+    </linearGradient>
+  </defs>
+</svg>

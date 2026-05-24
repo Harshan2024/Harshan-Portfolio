@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  background: #f6f7fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    linear-gradient(180deg, rgba(248, 250, 252, 0.98) 0%, rgba(241, 245, 249, 0.96) 38%, rgba(9, 15, 28, 0.96) 68%, rgba(248, 250, 252, 0.98) 100%),
+    #f6f7fb;
+  color: #0f172a;
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+.aurora-field {
+  background:
+    radial-gradient(circle at 18% 18%, rgba(56, 189, 248, 0.18), transparent 30%),
+    radial-gradient(circle at 82% 20%, rgba(124, 58, 237, 0.12), transparent 32%),
+    radial-gradient(circle at 55% 78%, rgba(96, 165, 250, 0.1), transparent 38%);
+  filter: saturate(1.08);
+  transform: translateZ(0);
+  animation: auroraFlow 18s ease-in-out infinite alternate;
+}
+
+@keyframes auroraFlow {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate3d(2%, 1%, 0) scale(1.05);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(1%, -2%, 0) scale(1.02);
+    opacity: 0.58;
+  }
+}
+
+::selection {
+  background: rgba(14, 165, 233, 0.18);
+  color: #0f172a;
+}
+
+.glass {
+  border: 1px solid rgba(226, 232, 240, 0.55);
+  background:
+    linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.78)),
+    rgba(15, 23, 42, 0.84);
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.14);
+  backdrop-filter: blur(24px);
+}
+
+.glow-ring {
+  box-shadow:
+    0 0 0 1px rgba(226, 232, 240, 0.75),
+    0 24px 70px rgba(15, 23, 42, 0.18),
+    inset 0 0 30px rgba(255, 255, 255, 0.08);
+}
+
+.grid-mask {
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+  background-size: 88px 88px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), transparent 80%);
+}
+
+.particle {
+  animation: floatParticle 14s ease-in-out infinite;
+}
+
+@keyframes floatParticle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(18px, -34px, 0) scale(1.18);
+    opacity: 0.95;
+  }
+}
+
+.typing-caret::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 4px;
+  background: #00d9ff;
+  vertical-align: -0.15em;
+  animation: blink 0.8s steps(2, start) infinite;
+}
+
+.section-shell {
+  position: relative;
+}
+
+.section-shell:nth-of-type(even)::before {
+  content: "";
+  position: absolute;
+  inset: 2rem 1rem;
+  z-index: -1;
+  border-radius: 42px;
+  background: rgba(255, 255, 255, 0.56);
+  box-shadow: 0 30px 90px rgba(15, 23, 42, 0.06);
+}
+
+.section-shell:nth-of-type(5)::before,
+.section-shell:nth-of-type(6)::before,
+.section-shell:nth-of-type(7)::before {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.94), rgba(30, 41, 59, 0.9));
+}
+
+.section-shell:nth-of-type(5) h2,
+.section-shell:nth-of-type(6) h2,
+.section-shell:nth-of-type(7) h2 {
+  color: #f8fafc;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.ai-cursor-dot,
+.ai-cursor-trail {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ai-cursor-dot,
+  .ai-cursor-trail {
+    display: block;
+    position: fixed;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    z-index: 100;
+    will-change: transform;
+  }
+
+  .ai-cursor-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: #00d9ff;
+    box-shadow: 0 0 22px rgba(0, 217, 255, 0.8);
+    transition: width 0.18s ease, height 0.18s ease, opacity 0.18s ease;
+  }
+
+  .ai-cursor-trail {
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 217, 255, 0.28);
+    background: radial-gradient(circle, rgba(124, 58, 237, 0.18), transparent 68%);
+    box-shadow: 0 0 30px rgba(124, 58, 237, 0.22);
+  }
+}
+
+@media (max-width: 640px) {
+  .glass {
+    backdrop-filter: blur(16px);
+  }
+
+  .aurora-field {
+    animation-duration: 24s;
+    opacity: 0.68;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
