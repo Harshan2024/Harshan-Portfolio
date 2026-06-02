@@ -13,7 +13,7 @@ export function EngineeringPrototypeLab({ items }: { items: PrototypeLabItem[] }
         viewport={{ once: true, margin: "-100px" }}
         className="glass relative overflow-hidden rounded-3xl p-7"
       >
-        <div className="absolute -right-16 -top-16 size-52 rounded-full bg-cyanGlow/12 blur-3xl" />
+        <div className="absolute -right-16 -top-16 size-52 rounded-full bg-cyanGlow/[0.12] blur-3xl" />
         <div className="relative">
           <span className="grid size-14 place-items-center rounded-2xl border border-cyanGlow/25 bg-cyanGlow/10 text-cyanGlow">
             <FlaskConical size={25} aria-hidden="true" />
@@ -60,7 +60,7 @@ export function EngineeringPrototypeLab({ items }: { items: PrototypeLabItem[] }
             </div>
             <div className="mt-5 grid gap-2">
               {item.highlights.map((highlight) => (
-                <div key={highlight} className="rounded-xl bg-background/35 px-3 py-2 text-sm text-zinc-300">
+                <div key={highlight} className="rounded-xl bg-background/[0.35] px-3 py-2 text-sm text-zinc-300">
                   {highlight}
                 </div>
               ))}

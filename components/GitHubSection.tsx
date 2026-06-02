@@ -38,7 +38,7 @@ function RepositoryCard({ repo, index }: { repo: GitHubRepository; index: number
       variants={cardVariants}
       transition={{ duration: 0.45, delay: index * 0.04, ease: "easeOut" }}
       whileHover={{ y: -7, scale: 1.01 }}
-      className="group relative flex min-h-64 flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.045] p-6 backdrop-blur-xl transition hover:border-cyanGlow/40 hover:shadow-glow"
+      className="glass group relative flex min-h-64 flex-col overflow-hidden rounded-3xl p-6 transition hover:border-cyanGlow/40 hover:shadow-glow"
     >
       <div className="absolute -right-16 -top-20 size-44 rounded-full bg-violetGlow/10 blur-3xl transition group-hover:bg-cyanGlow/15" />
       <div className="relative flex items-start justify-between gap-4">
@@ -49,7 +49,7 @@ function RepositoryCard({ repo, index }: { repo: GitHubRepository; index: number
                 Pinned
               </span>
             ) : null}
-            <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-zinc-400">
+              <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-300">
               Updated {formatDate(repo.updatedAt)}
             </span>
           </div>
@@ -63,15 +63,15 @@ function RepositoryCard({ repo, index }: { repo: GitHubRepository; index: number
       </p>
 
       <div className="relative mt-6 flex flex-wrap items-center gap-3 text-sm text-zinc-300">
-        <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-background/40 px-3 py-1.5">
+        <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-slate-950/[0.45] px-3 py-1.5">
           <Code2 size={15} className="text-cyanGlow" aria-hidden="true" />
           {repo.language || "Code"}
         </span>
-        <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-background/40 px-3 py-1.5">
+        <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-slate-950/[0.45] px-3 py-1.5">
           <Star size={15} className="text-cyanGlow" aria-hidden="true" />
           {repo.stars}
         </span>
-        <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-background/40 px-3 py-1.5">
+        <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-slate-950/[0.45] px-3 py-1.5">
           <GitFork size={15} className="text-cyanGlow" aria-hidden="true" />
           {repo.forks}
         </span>
@@ -205,7 +205,7 @@ export function GitHubSection({ username = "harshan" }: { username?: string }) {
               <motion.div
                 key={stat.label}
                 variants={cardVariants}
-                className="rounded-3xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-xl"
+                className="glass rounded-3xl p-5"
               >
                 <Icon className="text-cyanGlow" size={22} aria-hidden="true" />
                 <p className="mt-5 font-heading text-3xl font-bold text-white">{stat.value}</p>
@@ -221,7 +221,7 @@ export function GitHubSection({ username = "harshan" }: { username?: string }) {
           {data.stats.topLanguages.map((language) => (
             <span
               key={language}
-              className="rounded-full border border-violetGlow/25 bg-violetGlow/10 px-3 py-1.5 text-sm text-violet-100"
+            className="rounded-full border border-violet-200 bg-white/80 px-3 py-1.5 text-sm font-medium text-violet-700 shadow-sm"
             >
               {language}
             </span>
@@ -230,7 +230,7 @@ export function GitHubSection({ username = "harshan" }: { username?: string }) {
       ) : null}
 
       {error && !loading ? (
-        <div className="rounded-3xl border border-violetGlow/30 bg-violetGlow/10 p-6 text-zinc-200">
+        <div className="rounded-3xl border border-violet-200 bg-white/[0.85] p-6 text-slate-700 shadow-sm">
           {error}
         </div>
       ) : null}

@@ -55,7 +55,7 @@ function FieldError({ message }: { message?: string }) {
           initial={{ opacity: 0, y: -4 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -4 }}
-          className="mt-2 flex items-center gap-2 text-xs font-medium text-red-300"
+          className="mt-2 flex items-center gap-2 text-xs font-medium text-red-200"
         >
           <AlertCircle size={14} aria-hidden="true" />
           {message}
@@ -75,8 +75,8 @@ function Toast({ toast, onRetry }: { toast: ToastState; onRetry: () => void }) {
           exit={{ opacity: 0, y: 10, scale: 0.97 }}
           className={`mt-5 rounded-2xl border p-4 ${
             toast.type === "success"
-              ? "border-emerald-300/30 bg-emerald-400/10 text-emerald-100"
-              : "border-red-300/30 bg-red-400/10 text-red-100"
+              ? "border-emerald-300/40 bg-emerald-400/[0.12] text-emerald-50"
+              : "border-red-300/40 bg-red-400/[0.12] text-red-50"
           }`}
           role="status"
         >
@@ -177,40 +177,40 @@ export function ContactForm() {
     <form onSubmit={submitForm} className="glass rounded-3xl p-7" aria-label="Contact form" noValidate>
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="block">
-          <span className="mb-2 block text-sm font-medium text-slate-200">Name</span>
+          <span className="mb-2 block text-sm font-medium text-slate-100">Name</span>
           <input
             required
             value={values.name}
             onChange={(event) => updateValue("name", event.target.value)}
             aria-invalid={Boolean(errors.name)}
-            className="w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-sky-300"
+            className="w-full rounded-2xl border border-white/[0.15] bg-white/[0.08] px-4 py-3 text-slate-50 outline-none transition placeholder:text-slate-400 focus:border-sky-300"
             placeholder="Your name"
           />
           <FieldError message={errors.name} />
         </label>
         <label className="block">
-          <span className="mb-2 block text-sm font-medium text-slate-200">Email</span>
+          <span className="mb-2 block text-sm font-medium text-slate-100">Email</span>
           <input
             required
             type="email"
             value={values.email}
             onChange={(event) => updateValue("email", event.target.value)}
             aria-invalid={Boolean(errors.email)}
-            className="w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-sky-300"
+            className="w-full rounded-2xl border border-white/[0.15] bg-white/[0.08] px-4 py-3 text-slate-50 outline-none transition placeholder:text-slate-400 focus:border-sky-300"
             placeholder="you@example.com"
           />
           <FieldError message={errors.email} />
         </label>
       </div>
       <label className="mt-5 block">
-        <span className="mb-2 block text-sm font-medium text-slate-200">Message</span>
+        <span className="mb-2 block text-sm font-medium text-slate-100">Message</span>
         <textarea
           required
           rows={6}
           value={values.message}
           onChange={(event) => updateValue("message", event.target.value)}
           aria-invalid={Boolean(errors.message)}
-          className="w-full resize-none rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-sky-300"
+          className="w-full resize-none rounded-2xl border border-white/[0.15] bg-white/[0.08] px-4 py-3 text-slate-50 outline-none transition placeholder:text-slate-400 focus:border-sky-300"
           placeholder="Tell me about your project or opportunity"
         />
         <FieldError message={errors.message} />

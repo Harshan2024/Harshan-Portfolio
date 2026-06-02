@@ -121,7 +121,7 @@ export function AIProjectExplainer({
     <AnimatePresence>
       {project ? (
         <motion.div
-          className="fixed inset-0 z-[90] grid place-items-center bg-background/88 p-4 backdrop-blur-xl"
+          className="fixed inset-0 z-[90] grid place-items-center bg-background/[0.88] p-4 backdrop-blur-xl"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -151,7 +151,7 @@ export function AIProjectExplainer({
             <div className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
               <div>
                 <div className={`relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br ${project.accent} p-px`}>
-                  <div className="relative min-h-72 rounded-3xl bg-background/85 p-6">
+                  <div className="relative min-h-72 rounded-3xl bg-background/[0.85] p-6">
                     <div className="absolute -right-16 -top-16 size-52 rounded-full bg-cyanGlow/20 blur-3xl" />
                     <div className="absolute -bottom-20 left-10 size-52 rounded-full bg-violetGlow/20 blur-3xl" />
                     <div className="relative">

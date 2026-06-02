@@ -12,7 +12,7 @@ const config: Config = {
         background: "#0B0F19",
         cyanGlow: "#00D9FF",
         violetGlow: "#7C3AED",
-        mutedText: "#A1A1AA"
+        mutedText: "#CBD5E1"
       },
       fontFamily: {
         heading: ["var(--font-sora)", "Inter", "sans-serif"],

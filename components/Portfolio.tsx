@@ -159,7 +159,7 @@ function Navbar() {
     >
       <nav
         className={`mx-auto flex h-16 max-w-6xl items-center justify-between rounded-full border px-4 shadow-[0_18px_60px_rgba(15,23,42,0.12)] backdrop-blur-2xl transition duration-300 sm:px-6 ${
-          scrolled ? "border-slate-200/70 bg-white/82" : "border-white/55 bg-white/68"
+          scrolled ? "border-slate-200/70 bg-white/[0.82]" : "border-white/[0.55] bg-white/[0.68]"
         }`}
       >
         <a href="#home" className="group flex items-center gap-3" aria-label="Harshan home">
@@ -216,7 +216,7 @@ function Navbar() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
           transition={{ duration: 0.22, ease: "easeOut" }}
-          className="mx-auto mb-5 mt-2 max-w-6xl rounded-3xl border border-slate-200 bg-white/92 p-3 shadow-2xl backdrop-blur-xl lg:hidden"
+          className="mx-auto mb-5 mt-2 max-w-6xl rounded-3xl border border-slate-200 bg-white/[0.92] p-3 shadow-2xl backdrop-blur-xl lg:hidden"
         >
           {navItems.map((item) => (
             <a
@@ -257,7 +257,7 @@ function Section({
       className="section-shell mx-auto max-w-7xl scroll-mt-28 px-5 py-16 sm:px-8 lg:py-28"
     >
       <motion.div variants={fadeUp} className="mb-10 max-w-3xl">
-        <p className="mb-4 font-heading text-xs font-semibold uppercase tracking-[0.22em] text-slate-500">{eyebrow}</p>
+        <p className="section-eyebrow mb-4 font-heading text-xs font-semibold uppercase tracking-[0.22em] text-slate-500">{eyebrow}</p>
         <h2 className="font-heading text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">{title}</h2>
       </motion.div>
       {children}
@@ -370,7 +370,7 @@ function About() {
             ["Degree", profile.degree],
             ["Current Year", "2nd Year"]
           ].map(([label, value]) => (
-            <div key={label} className="rounded-3xl border border-slate-200 bg-white/82 p-5 shadow-sm backdrop-blur">
+            <div key={label} className="rounded-3xl border border-slate-200 bg-white/[0.82] p-5 shadow-sm backdrop-blur">
               <p className="text-sm font-medium text-slate-500">{label}</p>
               <p className="mt-2 font-heading text-lg font-semibold text-slate-950">{value}</p>
             </div>
@@ -426,7 +426,7 @@ function Skills() {
               {group.skills.map((skill) => (
                 <span
                   key={skill}
-                  className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-slate-300 transition group-hover:bg-white/8"
+                  className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-slate-300 transition group-hover:bg-white/[0.08]"
                 >
                   {skill}
                 </span>
@@ -494,7 +494,7 @@ function Projects() {
             role="button"
             tabIndex={0}
             aria-label={`Open AI explainer for ${project.title}`}
-            className={`group relative cursor-pointer overflow-hidden rounded-[2rem] border border-slate-200/70 bg-white/82 p-7 text-left shadow-[0_24px_80px_rgba(15,23,42,0.08)] backdrop-blur-xl outline-none transition focus:border-sky-300 ${index === 0 ? "lg:col-span-2" : ""}`}
+            className={`group relative cursor-pointer overflow-hidden rounded-[2rem] border border-slate-200/70 bg-white/[0.82] p-7 text-left shadow-[0_24px_80px_rgba(15,23,42,0.08)] backdrop-blur-xl outline-none transition focus:border-sky-300 ${index === 0 ? "lg:col-span-2" : ""}`}
           >
             <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-slate-300 to-transparent" />
             <div className="absolute -right-16 -top-16 size-44 rounded-full bg-sky-200/30 blur-3xl transition group-hover:bg-violet-200/35" />
@@ -598,7 +598,7 @@ function Resume() {
           <p className="text-sm uppercase text-cyanGlow">Resume Preview</p>
           <h3 className="mt-3 font-heading text-3xl font-bold text-white">Harshan</h3>
           <p className="mt-3 text-zinc-300">{profile.degree}</p>
-          <p className="mt-2 text-mutedText">{profile.college}</p>
+          <p className="mt-2 text-slate-300">{profile.college}</p>
           <a
             href="/Harshan-Resume.pdf"
             download
@@ -657,16 +657,16 @@ function Contact() {
 
 function Footer() {
   return (
-    <footer className="border-t border-white/10 px-5 py-10 sm:px-8">
+    <footer className="border-t border-slate-200/80 bg-white/70 px-5 py-10 backdrop-blur sm:px-8">
       <div className="mx-auto flex max-w-7xl flex-col gap-8 md:flex-row md:items-center md:justify-between">
         <div>
-          <p className="font-heading text-xl font-semibold text-white">Harshan</p>
-          <p className="mt-2 text-sm text-mutedText">Designed & Developed by Harshan</p>
-          <p className="mt-2 text-sm text-zinc-500">© 2026 Harshan. All rights reserved.</p>
+          <p className="font-heading text-xl font-semibold text-slate-950">Harshan</p>
+          <p className="mt-2 text-sm text-slate-600">Designed & Developed by Harshan</p>
+          <p className="mt-2 text-sm text-slate-500">© 2026 Harshan. All rights reserved.</p>
         </div>
         <div className="flex flex-wrap gap-3">
           {navItems.map((item) => (
-            <a key={item.href} href={item.href} className="text-sm text-zinc-400 hover:text-cyanGlow">
+            <a key={item.href} href={item.href} className="text-sm font-medium text-slate-600 hover:text-slate-950">
               {item.label}
             </a>
           ))}
@@ -676,7 +676,7 @@ function Footer() {
           <a
             href={`mailto:${profile.email}`}
             aria-label="Email Harshan"
-            className="grid size-11 place-items-center rounded-full border border-white/10 bg-white/5 text-zinc-300 transition hover:border-cyanGlow/40 hover:text-cyanGlow"
+            className="grid size-11 place-items-center rounded-full border border-slate-200 bg-white text-slate-700 transition hover:border-sky-300 hover:text-sky-600"
           >
             <Mail size={18} aria-hidden="true" />
           </a>

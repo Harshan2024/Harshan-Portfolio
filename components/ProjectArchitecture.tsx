@@ -13,7 +13,7 @@ export function ProjectArchitecture({ flows }: { flows: ArchitectureFlow[] }) {
         </span>
         <div>
           <p className="text-sm uppercase text-cyanGlow">Project Architecture UI</p>
-          <h3 className="font-heading text-2xl font-bold text-white">Engineering workflow maps</h3>
+          <h3 className="font-heading text-2xl font-bold text-slate-950">Engineering workflow maps</h3>
         </div>
       </div>
 

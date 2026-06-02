@@ -22,7 +22,7 @@ function CertificateModal({
     <AnimatePresence>
       {certificate ? (
         <motion.div
-          className="fixed inset-0 z-[80] grid place-items-center bg-background/88 p-4 backdrop-blur-xl"
+          className="fixed inset-0 z-[80] grid place-items-center bg-background/[0.88] p-4 backdrop-blur-xl"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -85,13 +85,13 @@ function CertificateCard({
       variants={cardVariants}
       transition={{ duration: 0.46, delay: index * 0.05, ease: "easeOut" }}
       whileHover={{ y: -8, scale: 1.01 }}
-      className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.045] p-4 backdrop-blur-xl transition hover:border-cyanGlow/40 hover:shadow-glow"
+      className="glass group relative overflow-hidden rounded-3xl p-4 transition hover:border-cyanGlow/40 hover:shadow-glow"
     >
-      <div className="absolute -right-20 -top-20 size-52 rounded-full bg-cyanGlow/10 blur-3xl transition group-hover:bg-violetGlow/16" />
+      <div className="absolute -right-20 -top-20 size-52 rounded-full bg-cyanGlow/10 blur-3xl transition group-hover:bg-violetGlow/[0.16]" />
       <button
         type="button"
         onClick={() => onView(certificate)}
-        className="relative block w-full overflow-hidden rounded-2xl border border-white/10 bg-background/40 text-left"
+        className="relative block w-full overflow-hidden rounded-2xl border border-white/10 bg-slate-950/[0.45] text-left"
         aria-label={`View ${certificate.title} certificate fullscreen`}
       >
         <div className="relative aspect-[1200/820] overflow-hidden">
@@ -112,14 +112,14 @@ function CertificateCard({
             {certificate.badge}
           </span>
           {certificate.issueDate ? (
-            <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-zinc-400">
+            <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-300">
               {certificate.issueDate}
             </span>
           ) : null}
         </div>
         <h3 className="font-heading text-xl font-bold text-white">{certificate.title}</h3>
         <p className="mt-2 text-sm font-semibold text-violet-100">{certificate.issuer}</p>
-        <p className="mt-3 min-h-20 leading-7 text-mutedText">{certificate.description}</p>
+        <p className="mt-3 min-h-20 leading-7 text-slate-300">{certificate.description}</p>
 
         <div className="mt-5 flex flex-col gap-3 sm:flex-row">
           <button
@@ -167,7 +167,7 @@ export function CertificateShowcase({ certificates }: { certificates: Certificat
             <div key={category}>
               <div className="mb-5 flex items-center gap-3">
                 <span className="h-px flex-1 bg-gradient-to-r from-cyanGlow/50 to-transparent" />
-                <h3 className="font-heading text-xl font-semibold text-white sm:text-2xl">{category}</h3>
+                <h3 className="font-heading text-xl font-semibold text-slate-950 sm:text-2xl">{category}</h3>
                 <span className="h-px flex-1 bg-gradient-to-l from-violetGlow/50 to-transparent" />
               </div>
               <motion.div
